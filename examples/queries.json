@@ -1,0 +1,20 @@
+[
+  {"id": "q01", "query": "How do I undo a bad release?", "relevant": ["deployment#rollback"]},
+  {"id": "q02", "query": "What share of traffic goes to the new version first?", "relevant": ["deployment#canary-releases"]},
+  {"id": "q03", "query": "Can I ship to production on a Friday evening?", "relevant": ["deployment#deploy-freeze"]},
+  {"id": "q04", "query": "How quickly must the primary acknowledge a page?", "relevant": ["oncall#paging-and-escalation"]},
+  {"id": "q05", "query": "Who coordinates the response during a major outage?", "relevant": {"oncall#incident-roles": 2, "oncall#severity-levels": 1}},
+  {"id": "q06", "query": "When is a blameless postmortem required?", "relevant": ["oncall#postmortems"]},
+  {"id": "q07", "query": "Where should API keys and passwords be stored?", "relevant": ["security#secrets-management"]},
+  {"id": "q08", "query": "A credential leaked, what should I do?", "relevant": ["security#secrets-management"]},
+  {"id": "q09", "query": "How is customer personal data protected?", "relevant": ["security#data-classification"]},
+  {"id": "q10", "query": "Is business class allowed on long flights?", "relevant": ["expenses#travel"]},
+  {"id": "q11", "query": "Budget for a new monitor and chair at home", "relevant": ["expenses#equipment-and-home-office"]},
+  {"id": "q12", "query": "How many approvals does a pull request need before merging?", "relevant": {"code-review#reviewing": 2, "code-review#merging": 1}},
+  {"id": "q13", "query": "How many vacation days do employees get?", "relevant": ["remote-work#time-off"]},
+  {"id": "q14", "query": "Can I work from another country?", "relevant": ["remote-work#working-from-abroad"]},
+  {"id": "q15", "query": "What compensation do engineers get for being on call?", "relevant": ["oncall#compensation"]},
+  {"id": "q16", "query": "Which checks must pass before code reaches production?", "relevant": {"deployment#release-pipeline": 2, "deployment#canary-releases": 1, "code-review#merging": 1}},
+  {"id": "q17", "query": "How much can I spend on conferences and books?", "relevant": ["expenses#learning-budget"]},
+  {"id": "q18", "query": "What are the core collaboration hours?", "relevant": ["remote-work#core-hours"]}
+]
