@@ -107,6 +107,19 @@ engine = RAGEngine(embedder=embedder, vector_store=store)
 The Qdrant API key, if any, is read from the `QDRANT_API_KEY` environment variable.
 Without `url`, the adapter uses Qdrant's in-process `:memory:` mode.
 
+To try a real server, start the pinned image from `docker-compose.yml` and run the
+integration check. It indexes the bundled corpus into Qdrant and fails if dense or
+hybrid recall, MRR or nDCG differ from the in-memory store:
+
+```bash
+docker compose up -d --wait
+QDRANT_URL=http://localhost:6333 uv run --extra qdrant python examples/qdrant_integration.py
+QDRANT_URL=http://localhost:6333 uv run --extra qdrant pytest -q tests/test_qdrant_integration.py
+docker compose down
+```
+
+CI runs the same two commands in the `qdrant-integration` job against a Qdrant service container.
+
 ## Results on the bundled benchmark
 
 `uv run advanced-rag eval examples/corpus examples/queries.json -k 5`, section-level labels:
@@ -154,6 +167,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest -q
 uv run --extra qdrant pytest -q tests/test_vector_store.py   # Qdrant adapter, local mode
+uv run --extra qdrant pytest -q tests/test_qdrant_integration.py   # parity; real server if QDRANT_URL is set
 ```
 
 ## License
