@@ -47,7 +47,10 @@ def test_mismatches_reports_a_diverging_metric() -> None:
     assert integration.mismatches({"dense": (memory, broken)}) != []
 
 
-def test_main_exit_code_in_process(capsys: pytest.CaptureFixture[str]) -> None:
+def test_main_exit_code_in_process(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("QDRANT_URL", raising=False)  # CI sets it for the real-server job
     assert integration.main([]) == 0
     assert "OK: Qdrant (in-process)" in capsys.readouterr().out
 
