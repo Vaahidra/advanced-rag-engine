@@ -13,7 +13,7 @@ Each item is scoped to roughly one day of work. Priority: P1 = next, P2 = soon, 
 
 ## Phase 2: Production-grade retrieval
 
-- [ ] Add a `docker-compose.yml` for Qdrant and a CI integration job that indexes the bundled corpus against a real server (P1)
+- [x] Add a `docker-compose.yml` for Qdrant and a CI integration job that indexes the bundled corpus against a real server (P1)
 - [ ] Cross-encoder reranker (`sentence-transformers` CrossEncoder) behind the `Reranker` protocol, benchmarked against the lexical reranker (P1)
 - [ ] Benchmark `all-MiniLM-L6-v2` against the hashing embedder on the bundled set and publish the results table (P1)
 - [ ] PDF ingestion with `pypdf`, keeping page numbers in chunk metadata (P2)
